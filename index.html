@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absen Siswa Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Absen Siswa Online</h1>
+    <p>Sistem absen, nilai, rekap & jadwal pelajaran</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="absen">Absen</button>
+    <button class="tab-btn" data-tab="rekap-absen">Rekap Absen</button>
+    <button class="tab-btn" data-tab="nilai">Nilai</button>
+    <button class="tab-btn" data-tab="rekap-nilai">Rekap Nilai</button>
+    <button class="tab-btn" data-tab="jadwal">Jadwal</button>
+  </nav>
+
+  <main class="container">
+    <section id="dashboard" class="tab-content active">
+      <div class="card">
+        <h2>Dashboard</h2>
+        <p>Gunakan menu di atas untuk mengelola data siswa.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <section id="absen" class="tab-content">
+      <div class="card">
+        <h2>Absen Per Kelas</h2>
+        <div class="grid">
+          <label>Kelas
+            <input id="absenKelas" placeholder="Contoh: 7A" />
+          </label>
+          <label>Tanggal
+            <input id="absenTanggal" type="date" />
+          </label>
+        </div>
+        <label>Daftar Nama Siswa (pisahkan koma)
+          <textarea id="namaSiswa" rows="3" placeholder="Andi, Budi, Citra"></textarea>
+        </label>
+        <button id="buatTabelAbsen" class="primary">Buat Tabel Absen</button>
+
+        <div id="absenTableWrap" class="table-wrap"></div>
+        <button id="simpanAbsen" class="success">Simpan Absen</button>
+      </div>
+    </section>
+
+    <section id="rekap-absen" class="tab-content">
+      <div class="card">
+        <h2>Rekap Absen</h2>
+        <label>Filter Kelas
+          <input id="filterKelasAbsen" placeholder="Contoh: 7A" />
+        </label>
+        <button id="tampilRekapAbsen">Tampilkan Rekap</button>
+        <div id="rekapAbsenWrap" class="table-wrap"></div>
+        <button id="pdfAbsen" class="danger">Cetak PDF Rekap Absen</button>
+      </div>
+    </section>
+
+    <section id="nilai" class="tab-content">
+      <div class="card">
+        <h2>Input Nilai</h2>
+        <div class="grid">
+          <label>Nama Siswa <input id="nilaiNama" /></label>
+          <label>Kelas <input id="nilaiKelas" /></label>
+          <label>Mata Pelajaran <input id="nilaiMapel" /></label>
+          <label>Tugas <input id="nilaiTugas" type="number" /></label>
+          <label>UTS <input id="nilaiUTS" type="number" /></label>
+          <label>UAS <input id="nilaiUAS" type="number" /></label>
+        </div>
+        <button id="simpanNilai" class="success">Simpan Nilai</button>
+      </div>
+    </section>
+
+    <section id="rekap-nilai" class="tab-content">
+      <div class="card">
+        <h2>Rekap Nilai</h2>
+        <label>Filter Kelas
+          <input id="filterKelasNilai" placeholder="Contoh: 7A" />
+        </label>
+        <button id="tampilRekapNilai">Tampilkan Rekap</button>
+        <div id="rekapNilaiWrap" class="table-wrap"></div>
+        <button id="pdfNilai" class="danger">Cetak PDF Rekap Nilai</button>
+      </div>
+    </section>
+
+    <section id="jadwal" class="tab-content">
+      <div class="card">
+        <h2>Jadwal Pelajaran</h2>
+        <div class="grid">
+          <label>Kelas <input id="jadwalKelas" /></label>
+          <label>Hari <input id="jadwalHari" placeholder="Senin" /></label>
+          <label>Jam <input id="jadwalJam" placeholder="07:00 - 08:00" /></label>
+          <label>Mapel <input id="jadwalMapel" /></label>
+          <label>Guru <input id="jadwalGuru" /></label>
+        </div>
+        <button id="simpanJadwal" class="success">Simpan Jadwal</button>
+        <div id="jadwalWrap" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
